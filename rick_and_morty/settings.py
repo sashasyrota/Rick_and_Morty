@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "rick_and_morty_api"
+    "rick_and_morty_api",
 ]
 
 MIDDLEWARE = [

@@ -1,3 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
+from rick_and_morty_api.models import Character
+
+admin.site.register(Character)

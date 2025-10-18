@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "rick_and_morty_api"
 ]
 
 MIDDLEWARE = [
@@ -120,3 +121,5 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+RICK_AND_MORTY_CHARACTER_URL = "https://rickandmortyapi.com/api/character"

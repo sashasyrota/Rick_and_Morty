@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16.0-alpine3.17
+    env_file:
+      - .env
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6
+
+  django:
+    build:
+      context: .
+    command: sh -c "python manage.py db_connect_check &&
+            python manage.py migrate &&
+            python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+
+
+  celery_worker:
+    build:
+      context: .
+    command: celery -A rick-and-morty worker --loglevel=info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - db
+    env_file:
+      - .env
+
+
+  celery_beat:
+    build:
+      context: .
+    command: celery -A rick-and-morty beat --loglevel=info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - db
+    env_file:
+      - .env
